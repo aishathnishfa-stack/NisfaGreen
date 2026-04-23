@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aishath Nisfa Mohamed — Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-sec: #f5f4f0;
+      --bg-info: #e6f1fb;
+      --text: #1a1a18;
+      --text-sec: #6b6a65;
+      --text-info: #185fa5;
+      --border: rgba(0,0,0,0.12);
+      --border-md: rgba(0,0,0,0.22);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-sec);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .card-wrap {
+      background: var(--bg);
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--bg-info);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-info);
+      margin: 0 auto 1.25rem;
+      border: 0.5px solid var(--border);
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .degree {
+      font-size: 13px;
+      color: var(--text-sec);
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .id-badge {
+      display: inline-block;
+      font-size: 12px;
+      background: var(--bg-sec);
+      color: var(--text-sec);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px 14px;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.75;
+      max-width: 360px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .contact-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      border: 0.5px solid var(--border-md);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.18s;
+    }
+    .contact-btn:hover { background: var(--bg-sec); }
+
+    /* Nav */
+    nav {
+      display: flex;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sec);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.18s, border-color 0.18s;
+      user-select: none;
+      font-weight: 400;
+    }
+
+    .nav-item.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section { padding: 2rem; display: none; }
+    .section.active { display: block; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat {
+      background: var(--bg-sec);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      border: 0.5px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-sec);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      background: var(--bg-sec);
+      color: var(--text-sec);
+      border: 0.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+
+    /* Info cards */
+    .info-card {
+      background: var(--bg-sec);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      border: 0.5px solid var(--border);
+    }
+
+    .info-card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .info-card-sub {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1D9E75;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .footer-status {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+  </style>
+</head>
+<body>
+  <div class="card-wrap">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="avatar">AN</div>
+      <p class="name">Aishath Nisfa Mohamed</p>
+      <p class="degree">Bachelor of Business</p>
+      <span class="id-badge">A243597</span>
+      <p class="bio">Aspiring business professional with a passion for strategic thinking, leadership, and creating value through innovation.</p>
+      <a class="contact-btn" href="mailto:">Get in touch →</a>
+    </div>
+
+    <!-- Nav -->
+    <nav>
+      <div class="nav-item active" onclick="showTab('about', this)">About</div>
+      <div class="nav-item" onclick="showTab('education', this)">Education</div>
+      <div class="nav-item" onclick="showTab('skills', this)">Skills</div>
+    </nav>
+
+    <!-- About -->
+    <div id="about" class="section active">
+      <div class="stats">
+        <div class="stat"><span class="stat-num">BBA</span><span class="stat-label">Degree</span></div>
+        <div class="stat"><span class="stat-num">2024</span><span class="stat-label">Enrolled</span></div>
+        <div class="stat"><span class="stat-num">MV</span><span class="stat-label">Maldives</span></div>
+      </div>
+      <p class="section-title">Interests</p>
+      <div class="pills">
+        <span class="pill">Business Strategy</span>
+        <span class="pill">Entrepreneurship</span>
+        <span class="pill">Finance</span>
+        <span class="pill">Marketing</span>
+        <span class="pill">Leadership</span>
+        <span class="pill">Sustainability</span>
+        <span class="pill">Innovation</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div id="education" class="section">
+      <p class="section-title">Academic background</p>
+      <div class="info-card">
+        <p class="info-card-title">Bachelor of Business</p>
+        <p class="info-card-sub">Student ID: A243597 · Currently enrolled</p>
+      </div>
+      <div class="info-card">
+        <p class="info-card-title">Core modules</p>
+        <p class="info-card-sub">Business Management · Economics · Accounting · Organisational Behaviour · Marketing · Business Ethics</p>
+      </div>
+      <div class="info-card">
+        <p class="info-card-title">Goals</p>
+        <p class="info-card-sub">To build a career in business management or entrepreneurship, contributing meaningfully to the Maldivian economy and beyond.</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div id="skills" class="section">
+      <p class="section-title">Competencies</p>
+      <div class="pills" style="margin-bottom: 1.5rem;">
+        <span class="pill">Communication</span>
+        <span class="pill">Critical Thinking</span>
+        <span class="pill">Team Collaboration</span>
+        <span class="pill">Problem Solving</span>
+        <span class="pill">Data Analysis</span>
+        <span class="pill">Presentation</span>
+        <span class="pill">Time Management</span>
+        <span class="pill">Research</span>
+        <span class="pill">Decision Making</span>
+        <span class="pill">Adaptability</span>
+      </div>
+      <p class="section-title">Tools &amp; Platforms</p>
+      <div class="pills">
+        <span class="pill">Microsoft Office</span>
+        <span class="pill">Excel</span>
+        <span class="pill">PowerPoint</span>
+        <span class="pill">Google Workspace</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <span class="footer-name">Aishath Nisfa Mohamed · A243597</span>
+      <span class="footer-status"><span class="footer-dot"></span>Available</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function showTab(id, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
